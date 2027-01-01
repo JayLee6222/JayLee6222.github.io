@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=robots content="noindex,nofollow"><title>智慧詢價 · Jay Lee</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1100px;padding:24px 5% 70px;background:radial-gradient(ellipse at 80% 0,#214443,transparent 55%),#0c171c;color:#eff8f6;font:16px/1.6 system-ui;min-height:100vh}header,.bar{display:flex;align-items:center;justify-content:space-between;gap:8px}header{letter-spacing:3px;font-weight:bold;border-bottom:1px solid #ffffff24;padding-bottom:16px}img{vertical-align:middle;margin-right:10px}main{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start}section,aside{border:1px solid #385153;background:#142427ed;padding:22px;border-radius:20px;min-width:0}aside{position:sticky;top:16px}h1{margin:28px 0 0;font-size:36px}h2{font-size:19px;margin:0}b,summary,a{color:#a3e5d4}small,p,label{color:#b5cbcb;font-size:14px}p{margin:4px 0 20px}button,a{cursor:pointer;text-decoration:none;letter-spacing:normal;font:600 14px system-ui}button,input,select,textarea{border-radius:10px;padding:11px;border:1px solid #425f60;background:#0e1d21;color:inherit;min-width:0}input,textarea,select{font:16px system-ui;width:100%;margin:4px 0 8px;color:#fff}textarea{resize:vertical;line-height:1.6}button{color:#afead9;background:#203b3c}button:hover{border-color:#a3e5d4}button:active{transform:scale(.98)}.primary{background:#a3e5d4;color:#102824}details,.item,hr{border:0;border-bottom:1px solid #31484b;padding:14px 0;margin-bottom:12px}summary{cursor:pointer;font-size:15px}.grid{display:grid;grid-template-columns:1fr 96px 78px;gap:8px}.grid label{min-width:0}.remove{background:none;border:0;color:#c1cece;padding:5px}#add,aside button{width:100%;margin:5px 0;padding:13px}input[type=checkbox]{width:auto;accent-color:#a3e5d4;margin-right:6px}.checks{display:flex;flex-wrap:wrap;gap:5px 16px;margin:10px 0}#msg{margin-top:16px;font-size:15px;color:#e0eded}#status,#error{color:#f3d39f;display:block;white-space:pre-wrap}#status:empty,#error:empty{display:none}#status{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#070f13;padding:12px 18px;border-radius:12px;width:max-content;max-width:90vw;z-index:3} @media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}section,aside{padding:16px}header{font-size:14px}aside{position:static}.grid{grid-template-columns:minmax(0,1fr) 65px 68px}select{padding:10px 4px}}
+</style>
+<header><span><img src="/apex-320.png" width=42 height=42 alt="">JAY LEE</span><a href="/">返回電子名片 ↗</a></header>
+<h1>智慧詢價</h1><p>部分型號會自動帶入品牌，請核對。也可貼上 Excel 清單，整理好再傳給 Jay。</p>
+<main><section><div class=bar><h2>詢價品項 <b id=count></b></h2><button id=demo>載入範例</button></div>
+<details id=batch><summary>從 Excel 批次貼上</summary><small>每列依序填「品牌、型號、數量、單位」，品牌及單位可省略。用 Tab 或逗號分隔。</small>
+<textarea id=paste rows=4 placeholder="SIEMENS,3RT2017-1AN21,10&#10;ATL610,2"></textarea><small id=error role=alert></small><button id=importer>加入清單</button></details>
+<datalist id=brands><option>SIEMENS</option><option>LOVATO</option><option>WAGO</option><option>REER</option><option>PILZ</option><option>FABER</option><option>RAYCAP</option><option>PHOENIX CONTACT</option><option>PFANNENBERG</option><option>SENSATA</option><option>CRYDOM</option><option>LAPP</option><option>TDK</option><option>QLIGHT</option><option>SCHURTER</option><option>BREMAS</option><option>Crouzet</option><option>ERSCE</option><option>SHIMADEN</option><option>MATCHING</option><option>BALLUFF</option><option>Baumer</option><option>BERNSTEIN</option><option>Top Cable</option><option>MotionCables</option><option>HELU (HELUKABEL)</option><option>CAMOZZI</option><option>DEGSON</option><option>Hager</option><option>Ewon</option><option>ASO Safety</option><option>Telergon</option><option>LiTHIUM BALANCE</option><option>BAUSER</option><option>Trafox</option><option>METH</option><option>BEI Sensors</option><option>Kavlico</option><option>URSFUSE</option><option>Littelfuse</option><option>GIGAVAC</option></datalist><div id=items></div>
+<template id=row><div class=item><div class=bar><b></b><button class=remove>移除</button></div>
+<label>型號<input placeholder="例如 3RT2017-1AN21" autocomplete=off></label>
+<div class=grid><label>品牌<input list=brands placeholder="可自行修改"></label><label>數量<input inputmode=decimal placeholder="數量"></label><label>單位<select><option>PCS<option>M<option>套<option>箱<option>捲<option>組<option>包</select></label></div></div></template>
+<button id=add>＋ 新增品項</button><hr><h2>需求與備註</h2>
+<label>希望交期<select id=due><option>請提供最快交期<option>一週內<option>兩週內<option>一個月內<option>依備註指定</select></label>
+<div class=checks><label><input type=checkbox value="確認庫存">確認庫存</label><label><input type=checkbox value="提供規格書">提供規格書</label><label><input type=checkbox value="尋找替代品">尋找替代品</label><label><input type=checkbox value="提供 CE／UL 證書">提供 CE／UL 證書</label></div>
+<label>備註<textarea rows=2 id=note placeholder="公司、聯絡人、指定日期或規格需求"></textarea></label></section>
+<aside><div class=bar><h2>訊息預覽</h2><small>收件人 · Jay Lee</small></div><textarea readonly rows=11 id=msg aria-label="詢價訊息"></textarea>
+<button class=primary id=copy>複製詢價內容</button><button id=line>複製並開啟 LINE</button><button id=email>建立 Email 草稿</button><p>開啟 LINE 後，請在 Jay 的聊天室貼上訊息。Email 會帶入收件人及內容。</p><small>表單只在本機整理，不會自動送出。離開前請先複製。</small></aside></main><output id=status></output>
+<script>
+const $=id=>document.getElementById(id), items=$('items'), rows=()=>Array.from(items.children), fields=r=>Array.from(r.querySelectorAll('input,select'))
+function guess(m){return /^3(RT|VA|SK|WA|UG|RV|RU|RH|SU|RW|RP)|^5(SY|SM)/i.test(m)?'SIEMENS':/^(ATL|DMG|DMED|BF)\d/i.test(m)?'LOVATO':/^(221|788|734|852|857)-\d/i.test(m)?'WAGO':''}
+function add(m='',b='',q='',u='PCS'){
+let r=$('row').content.firstElementChild.cloneNode(true),[model,brand,qty,unit]=fields(r)
+model.value=m;brand.value=b||guess(m);qty.value=String(q);unit.value=u
+let manual=!!b
+brand.oninput=()=>manual=!!brand.value
+model.oninput=()=>{if(!manual)brand.value=guess(model.value.trim())}
+r.querySelector('button').onclick=()=>{r.remove();if(!items.children.length)add();render()}
+items.append(r);return model}
+function render(){
+$('count').textContent=rows().length
+let list=rows().map((r,i)=>{r.querySelector('b').textContent='# '+String(i+1).padStart(2,'0')
+let [m,b,q,u]=fields(r).map(e=>e.value.trim())
+return m||b||q?(i+1)+'. '+(b?b+' ':'')+(m||'（待填型號）')+' × '+(q||'？')+' '+u:''}).filter(Boolean)
+let extra=Array.from(document.querySelectorAll(':checked')).filter(e=>e.type==='checkbox').map(e=>e.value)
+$('msg').value=['Hi Jay，您好！','以下品項再麻煩協助報價，謝謝。','',...list,'','交期：'+$('due').value,extra.length?'需求：'+extra.join('、'):'',$('note').value.trim()].join('\n').trim()}
+let timer
+function toast(t){$('status').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('status').textContent='',4000)}
+$('add').onclick=()=>{add().focus();render()}
+const empty=()=>rows().length===1&&fields(rows()[0]).slice(0,3).every(e=>!e.value)
+$('demo').onclick=()=>{if(!empty()&&!confirm('以範例取代目前的品項？'))return;items.replaceChildren();add('3RT2017-1AN21','',10);add('ATL610','',2);add('221-413','',50);render();toast('已載入 3 筆範例，可直接修改')}
+const valid=q=>/^\d+(\.\d+)?$/.test(q)&&Number(q)>0&&Number.isFinite(Number(q))
+$('importer').onclick=()=>{
+let data=[],bad=[]
+$('paste').value.split(/\r?\n/).forEach((l,i)=>{
+if(!l.trim())return
+let a=l.split(l.includes('\t')?'\t':/[,，]/).map(s=>s.trim())
+if(a.length===1)a=l.trim().split(/\s+/)
+if(!data.length&&a.some(x=>/^(數量|qty|quantity)$/i.test(x)))return
+let u='PCS'
+if(a.length>=3&&/^(pcs|m|套|箱|捲|組|包)$/i.test(a.at(-1)))u=a.pop().toUpperCase()
+let q=a.pop(),m=a.pop(),b=a.pop()
+if(a.length||!m||!valid(q))bad.push(i+1);else data.push([m,b,q,u])})
+$('error').textContent=bad.length?'第 '+bad.join('、')+' 列格式有誤，請檢查欄位與數量。尚未匯入。':!data.length?'請先貼上品項。':''
+if(bad.length||!data.length)return
+if(empty())items.replaceChildren()
+data.forEach(a=>add(...a));$('paste').value='';$('batch').open=false;render();toast('已加入 '+data.length+' 筆，請核對品牌及數量')}
+function ready(){
+if($('paste').value.trim()){$('batch').open=true;$('paste').focus();toast('請先加入清單或清空貼上區');return false}
+for(let r of rows()){let [m,b,q]=fields(r);if(!m.value.trim()||!valid(q.value.trim())){(!m.value.trim()?m:q).focus();toast('請填寫型號及大於零的數量');return false}}
+if($('due').selectedIndex===4&&!$('note').value.trim()){$('note').focus();toast('請備註指定交期');return false}
+render();return true}
+async function copy(line){if(!ready())return
+try{await navigator.clipboard.writeText($('msg').value)}catch{$('msg').focus();$('msg').select();toast('請手動複製已選取的文字');return}
+if(line)location.href='https://line.me/ti/p/G0oNFz_h9u';else toast('已複製詢價內容')}
+$('copy').onclick=()=>copy(false);$('line').onclick=()=>copy(true)
+$('email').onclick=()=>{if(!ready())return
+let url='mailto:0985308006@shuehsheng.com.tw?subject='+encodeURIComponent('產品詢價｜'+rows().length+' 項')+'&body='+encodeURIComponent($('msg').value.replaceAll('\n','\r\n'))
+if(url.length>2000)return toast('清單較長，請複製後貼到信件，寄至 0985308006@shuehsheng.com.tw')
+location.href=url}
+document.querySelector('section').oninput=render;add();render()
+</script></html>
